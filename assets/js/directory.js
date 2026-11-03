@@ -665,7 +665,7 @@
   function readUrl() {
     const p = new URLSearchParams(location.search);
     const group = p.get(P), year = p.get("year"), sort = p.get("sort"), view = p.get("view");
-    if (group && GROUPS.includes(group)) state.group = group;
+    if (group && GROUPS.includes(group) && !groupSel.closest(".select").hidden) state.group = group; // the events page has no category filter
     if (year && YEARS.includes(Number(year))) state.year = year;
     const prog = p.get("programme");
     if (prog && PROGS.includes(prog)) state.prog = prog;
@@ -862,7 +862,7 @@
   // Like the "All" tab, the headline numbers leave out working professionals.
   const CORE = ITEMS.filter((s) => s.progKey !== "Working Professional");
   const coreYears = YEARS.filter((y) => CORE.some((s) => s.year === y));
-  const stats = cfg.stats({ items: CORE, groups: GROUPS.filter((g) => g !== NONE && CORE.some((s) => s.group === g)), years: coreYears });
+  const stats = cfg.stats && cfg.stats({ items: CORE, groups: GROUPS.filter((g) => g !== NONE && CORE.some((s) => s.group === g)), years: coreYears });
   document.querySelectorAll("[data-count]").forEach((el) => {
     const v = stats[el.dataset.count];
     if (v == null) el.closest("li").hidden = true;
