@@ -38,6 +38,37 @@
         try { if (scrollY > 8) sessionStorage.setItem(key, "1"); else sessionStorage.removeItem(key); } catch (e) {}
       });
     })();
+    // Arriving via a header link: the underline slides over from the tab just left (or grows in).
+    (function () {
+      var root = document.documentElement, key = "doai-nav-from";
+      var line = function (a) { // underline box relative to the nav (insets match .nav a::after)
+        var r = a.getBoundingClientRect(), n = a.parentNode.getBoundingClientRect();
+        return { x: r.left - n.left + 12, w: r.width - 24 };
+      };
+      try {
+        var from = JSON.parse(sessionStorage.getItem(key) || "null");
+        sessionStorage.removeItem(key);
+        if (from && Date.now() - from.t < 10000) {
+          root.classList.add("nav-enter");
+          addEventListener("DOMContentLoaded", function () {
+            var a = document.querySelector('.nav a[aria-current="page"]');
+            if (a && from.w) {
+              var to = line(a);
+              a.style.setProperty("--ul-x", from.x - to.x + "px");
+              a.style.setProperty("--ul-s", from.w / to.w);
+            }
+            requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("nav-enter"); }); });
+          });
+        }
+      } catch (e) {}
+      addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest(".nav a");
+        if (!a || (a.hash && a.pathname === location.pathname) || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var cur = document.querySelector('.nav a[aria-current="page"]'), from = cur ? line(cur) : {};
+        from.t = Date.now();
+        try { sessionStorage.setItem(key, JSON.stringify(from)); } catch (e) {}
+      });
+    })();
   </script>
 </head>
 <body>

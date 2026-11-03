@@ -149,7 +149,10 @@ svg { display: block; flex-shrink: 0; }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .nav a[aria-current="page"]::after {
   content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent);
+  transform-origin: left; transition: transform .55s var(--ease);
 }
+/* Arriving from another page: start where the old tab's underline was (offsets set by the head script), then slide into place. */
+.nav-enter .nav a[aria-current="page"]::after { transform: translateX(var(--ul-x, 0)) scaleX(var(--ul-s, 0)); transition: none; }
 .icon-btn {
   display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink-2);
