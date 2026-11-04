@@ -114,10 +114,9 @@ svg { display: block; flex-shrink: 0; }
   transition: opacity .25s ease, transform .4s var(--ease), visibility 0s linear .4s;
 }
 .hdr-event-meta {
-  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  display: block; max-width: 100%;
   font-size: 12px; line-height: 1.25; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.hdr-event-meta::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--area, var(--accent)); }
 .hdr-event-title {
   max-width: 100%; font: 600 15px/1.25 var(--display); letter-spacing: -.005em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s ease;

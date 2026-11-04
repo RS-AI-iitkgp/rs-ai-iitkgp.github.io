@@ -83,7 +83,7 @@
            <p class="g-note">Photos from this event will be added soon.</p>`}`;
 
     if (photos.length) setupLightbox(photos);
-    const metaBits = [cat, /\d{4}/.test(ev.date || "") ? ev.date : "", photos.length ? `${photos.length} ${photos.length === 1 ? "photo" : "photos"}` : ""];
+    const metaBits = [/\d{4}/.test(ev.date || "") ? ev.date : "", photos.length ? `${photos.length} ${photos.length === 1 ? "photo" : "photos"}` : ""];
     setupHeaderTitle(ev.title, metaBits.filter(Boolean).join(" · "), hue(cat));
   }
 
