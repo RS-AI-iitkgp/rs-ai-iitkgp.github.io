@@ -368,7 +368,9 @@
     const type = typeNow(), v = f.email.value.trim();
     const needInstitute = type !== "alumni" && !(loaded && loaded.list === "scholar");
     f.email.setCustomValidity(needInstitute && v && !INSTITUTE_EMAIL.test(v) ? "Please use your institute email." : "");
-    emailHint.textContent = type === "alumni"
+    emailHint.textContent = loaded && loaded.list === "alumni" && clean(loaded.email).includes("@")
+      ? "Shown on your card. We'll send a link to confirm your update to the email we have for you on the website."
+      : type === "alumni"
       ? "Shown on your card. We'll send a link to this email to confirm your update."
       : loaded && loaded.list === "scholar"
         ? "Shown on your card. We'll send a link to confirm your update to the institute email we have for you."
@@ -542,8 +544,9 @@
     $("#doneIcon").setAttribute("href", sent ? "#i-mail" : "#i-check");
     $("#doneTitle").textContent = sent ? "Thank you! Please confirm by email" : "Thank you!";
     $("#doneText").innerHTML = sent
-      ? `We've sent a confirmation email to ${out.kind === "institute" ? "your official institute email" : "the email you entered"}, <b>${esc(out.to)}</b>. ` +
-        "Please open it and confirm this request. We review your update only after you confirm. The link works for 7 days."
+      ? `We've sent a confirmation email to ${out.kind === "institute" ? "your official institute email" : out.kind === "onfile" ? "the email we have for you on the website" : "the email you entered"}, <b>${esc(out.to)}</b>. ` +
+        `Please open it and confirm this request. We review your update only after you confirm. The link works for 7 days.` +
+        (out.kind === "onfile" ? ` If you can't open that email any more, write to ${mailLink}.` : "")
       : out && out.confirm === "limited"
         ? "We've already sent several confirmation emails for this address recently. Please use the link in the latest one, or try again later."
         : type === "scholar" || type === "moving"
